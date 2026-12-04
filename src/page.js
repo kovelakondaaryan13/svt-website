@@ -10,3 +10,6 @@ ${d.get('workflow')}`;document.querySelector('#enquiry-preview').textContent=bod
 document.querySelector('#edit-enquiry').onclick=()=>{emailReview.hidden=true;salesForm.querySelector('input').focus();};
 
 document.querySelector('#contact').onclick=()=>document.querySelector('#sales').scrollIntoView({behavior:reduced?'instant':'smooth'});
+import './polish.css';
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));

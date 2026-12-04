@@ -1,2 +1,2 @@
 import './page.js';
-import('./main.js').catch(()=>{document.body.classList.add('no-webgl');document.querySelector('#fallback').hidden=false;document.body.classList.toggle('light',matchMedia('(prefers-color-scheme: light)').matches);document.querySelector('#theme').onclick=()=>document.body.classList.toggle('light');window.__ready=true;});
+import('./main.js').catch(()=>{document.body.classList.add('no-webgl');document.querySelector('#fallback').hidden=false;document.body.classList.toggle('light',localStorage.getItem('svt-theme')==='light');document.querySelector('#theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('svt-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}};window.__ready=true;});
